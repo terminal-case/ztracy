@@ -79,6 +79,12 @@ pub const AppInfo = if (enabled) impl.AppInfo else stub.AppInfo;
 
 pub const TracyAllocator = if (enabled) impl.TracyAllocator else stub.TracyAllocator;
 
+const vk_mod = if (enabled) @import("vk.zig") else struct {};
+
+pub fn VkContext(comptime VkModule: type, comptime Dispatch: type) type {
+    return if (enabled) vk_mod.VkContext(VkModule, Dispatch) else stub.VkContext(VkModule, Dispatch);
+}
+
 test {
     std.testing.refAllDeclsRecursive(@This());
 }

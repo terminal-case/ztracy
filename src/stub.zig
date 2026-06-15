@@ -227,3 +227,53 @@ pub const TracyAllocator = struct {
         return self.child_allocator;
     }
 };
+
+pub fn VkContext(comptime VkModule: type, comptime Dispatch: type) type {
+    return struct {
+        pub const InitParams = struct {
+            vkd: Dispatch,
+            device: VkModule.Device,
+            queue: VkModule.Queue,
+            cmd: VkModule.CommandBuffer,
+            timestamp_period: f32,
+            context_name: []const u8 = "Vulkan",
+            query_count: u32 = 4096,
+            allocator: std.mem.Allocator,
+        };
+
+        pub fn init(params: InitParams) !@This() {
+            _ = params;
+            return .{};
+        }
+
+        pub fn deinit(self: *@This()) void {
+            _ = self;
+        }
+
+        pub const Scope = struct {
+            pub fn end(self: Scope) void {
+                _ = self;
+            }
+        };
+
+        pub fn zone(self: *@This(), cmd: VkModule.CommandBuffer, comptime src: Src, name: []const u8) Scope {
+            _ = self;
+            _ = cmd;
+            _ = src;
+            _ = name;
+            return .{};
+        }
+
+        pub fn zoneSrcloc(self: *@This(), cmd: VkModule.CommandBuffer, srcloc: u64) Scope {
+            _ = self;
+            _ = cmd;
+            _ = srcloc;
+            return .{};
+        }
+
+        pub fn collect(self: *@This(), cmd: VkModule.CommandBuffer) void {
+            _ = self;
+            _ = cmd;
+        }
+    };
+}
