@@ -1,4 +1,4 @@
-//! Tracy GPU protocol wrappers (Tracy 0.13.0 / protocol 76). No Vulkan types here.
+//! Tracy GPU protocol wrappers (Tracy 0.14.1 / protocol 82). No Vulkan types here.
 
 const std = @import("std");
 const Src = std.builtin.SourceLocation;
